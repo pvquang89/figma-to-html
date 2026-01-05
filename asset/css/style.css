@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* font-size mặc định của browser là 16px, => 16px * 62.5% = 10px * =>1rem = 10px */
+  font-size: 62.5%;
+}
+
+body {
+  /* 1rem đã = 10px => 1.6rem = 16px => bằng kích thước gốc nhưng tính toán dễ hơn với 1rem =10px */
+  font-size: 1.6rem;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ========================================common==================================================== */
+/* Các thuộc tính áp dụng chung cho toàn bộ trang web */
+
+a {
+  text-decoration: none;
+}
+
+.btn {
+  /* Để display: inline-block mới set được padding top, bottom cho btn */
+  display: inline-block;
+  /* Chiều rộng tối thiểu chung cho nút bấm */
+  min-width: 118px;
+  padding: 0px 16px;
+  line-height: 50px;
+  color: #fff;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-radius: 24.5px;
+  background: #171100;
+}
+
+.main-content {
+  width: 1170px;
+  /* Khi co màn hình thì phần tử không bị sát vào 2 bên lề */
+  /* 100% chiều rộng - 48px = chiều rộng main-content, còn 48px sẽ chia đều 2 bên mỗi bên 24px cách lề */
+  max-width: calc(100% - 48px);
+  /* Cho khối main-content căn giữa */
+  margin-left: auto;
+  margin-right: auto;
+}
+/* ===========================header================================ */
+.header {
+  background-color: #fffcf4;
+}
+
+.header.fixed {
+  position: sticky;
+  /* Tạo hiệu ứng trượt khi cuộn, tức là khi cách top -28px, tức header bị đè mất 28px thì nó mới thực hiện bám dính */
+  top: -28px;
+}
+
+.header .body {
+  display: flex;
+  /* Căn giữa các phần tử theo trục cross axis */
+  align-items: center;
+  padding: 36px 0 8px;
+}
+
+.nav ul {
+  display: flex;
+}
+
+/* Căn cho nav sang bên phải     */
+.nav {
+  margin-left: auto;
+}
+
+.nav a {
+  /* Lấy làm mốc cho phần tử active */
+  position: relative;
+  color: #5f5b53;
+  /* text-align: center; - Ko cần vì thẻ a là inline nên nó tự động ở giữa  */
+  /* font-family: Poppins;  - Ko cần vì đã cho thẻ body có font chữ như này rồi, nên nó sẽ kế thừa cha*/
+  font-size: 1.6rem; /*16px*/
+  /* Khi rê chuột gần tới, nó sẽ hiển thị bàn tay để chọn => tăng trải nghiệm người dùng */
+  padding: 8px 21px;
+}
+
+.nav li.active a,
+.nav a:hover {
+  color: #171100;
+  /* font-weight: 600; */
+  text-shadow: 1px 0 0 currentColor;
+}
+
+/* Thêm dấu gạch chân cho phần tử active */
+.nav li.active a::after {
+  position: absolute;
+  left: 21px;
+  bottom: 6px;
+  display: block;
+  content: "";
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: black;
+}
+
+.header .btn-sign-up {
+  min-width: 144px;
+}
+
+.header .action{
+  margin-left: 49px;
+}
